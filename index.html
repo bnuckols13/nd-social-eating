@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unmasked at the Table &mdash; ND Affinity Group</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --text:       #1C1917;
+    --text-2:     #57534E;
+    --text-3:     #A8A29E;
+    --accent:     #8A6B50;
+    --accent-bg:  #F5EDE6;
+    --cool:       #5A7A8A;
+    --cool-bg:    #EDF2F5;
+    --border:     #E7E5E4;
+    --bg:         #FAFAF7;
+    --surface:    #FFFFFF;
+}
+
+body {
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+    content: '';
+    display: block;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--cool) 100%);
+}
+
+.container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 4rem;
+}
+
+/* ---- Header ---- */
+.header { margin-bottom: 2.5rem; }
+.header-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+}
+h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+}
+.subtitle {
+    font-size: 1.05rem;
+    color: var(--text-2);
+    font-weight: 400;
+}
+
+/* ---- Nav ---- */
+.nav {
+    display: flex;
+    gap: 0.25rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2.5rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+.nav button {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 0.75rem 1rem;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-3);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+}
+.nav button:hover { color: var(--text-2); }
+.nav button.active {
+    color: var(--accent);
+    font-weight: 600;
+    border-bottom-color: var(--accent);
+}
+
+/* ---- Pages ---- */
+.page { display: none; }
+.page.active { display: block; animation: appear 0.25s ease; }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- Typography ---- */
+.section-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 0.5rem;
+}
+.section-label.warm { color: var(--accent); }
+.section-label.cool { color: var(--cool); }
+
+h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    margin-bottom: 0.75rem;
+}
+h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+}
+.body-text {
+    font-size: 0.95rem;
+    color: var(--text-2);
+    line-height: 1.8;
+}
+.body-text + .body-text { margin-top: 0.75rem; }
+.body-text strong { color: var(--text); font-weight: 600; }
+
+.timing {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-3);
+    float: right;
+    margin-top: 0.2rem;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2.5rem 0;
+}
+
+/* ---- Callout ---- */
+.callout {
+    border-left: 3px solid var(--border);
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+}
+.callout.warm { border-left-color: var(--accent); background: var(--accent-bg); }
+.callout.cool { border-left-color: var(--cool); background: var(--cool-bg); }
+.callout .callout-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 0.4rem;
+}
+.callout.warm .callout-label { color: var(--accent); }
+.callout.cool .callout-label { color: var(--cool); }
+.callout p { font-size: 0.9rem; color: var(--text-2); line-height: 1.7; }
+.callout p strong { color: var(--text); }
+
+/* ---- Steps ---- */
+.steps { margin: 1.5rem 0; }
+.step {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+}
+.step:last-child { border-bottom: none; }
+.step-num {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-3);
+    flex-shrink: 0;
+    width: 1.5rem;
+    text-align: right;
+}
+.step-content { flex: 1; }
+.step-q { font-size: 0.95rem; font-weight: 600; color: var(--text); }
+.step-hint { font-size: 0.82rem; color: var(--text-3); margin-top: 0.15rem; line-height: 1.6; }
+
+/* ---- Accordion ---- */
+.accordion { margin: 1.5rem 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.acc-item { border-bottom: 1px solid var(--border); }
+.acc-item:last-child { border-bottom: none; }
+.acc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    background: var(--surface);
+    transition: background 0.15s;
+    user-select: none;
+}
+.acc-header:hover { background: var(--bg); }
+.acc-title { font-size: 0.95rem; font-weight: 600; color: var(--text); }
+.acc-icon { font-size: 1.1rem; color: var(--text-3); transition: transform 0.2s; font-weight: 300; line-height: 1; }
+.acc-item.open .acc-icon { transform: rotate(45deg); }
+.acc-body { display: none; padding: 0 1.25rem 1.25rem; background: var(--surface); }
+.acc-item.open .acc-body { display: block; }
+.acc-body p { font-size: 0.9rem; color: var(--text-2); line-height: 1.75; }
+.acc-body p + p { margin-top: 0.75rem; }
+.acc-body ul { list-style: none; margin-top: 0.5rem; }
+.acc-body ul li {
+    font-size: 0.9rem;
+    color: var(--text-2);
+    line-height: 1.75;
+    padding-left: 1rem;
+    position: relative;
+}
+.acc-body ul li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--text-3);
+}
+.acc-body .aside {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--text-3);
+    padding-left: 1rem;
+    border-left: 2px solid var(--border);
+}
+
+/* ---- Scenario cards ---- */
+.scenario-stack { margin: 1.5rem 0; }
+.scenario-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 0.75rem;
+}
+.scenario-body {
+    padding: 1.5rem 1.5rem 1.25rem;
+    background: var(--surface);
+}
+.scenario-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    margin-bottom: 0.75rem;
+}
+.scenario-tag.warm { color: var(--accent); background: var(--accent-bg); }
+.scenario-tag.cool { color: var(--cool); background: var(--cool-bg); }
+.scenario-text {
+    font-size: 0.95rem;
+    color: var(--text);
+    line-height: 1.8;
+}
+.scenario-reveal {
+    display: none;
+    padding: 1.25rem;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+}
+.scenario-reveal.show { display: block; }
+.scenario-reveal p { font-size: 0.9rem; color: var(--text-2); line-height: 1.75; }
+.scenario-reveal p + p { margin-top: 0.75rem; }
+.scenario-reveal p strong { color: var(--text); font-weight: 600; }
+.reveal-btn-row {
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+.reveal-btn {
+    width: 100%;
+    padding: 0.9rem;
+    border: none;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--text-3);
+    transition: background 0.15s, color 0.15s;
+}
+.reveal-btn:hover { background: var(--bg); color: var(--text-2); }
+.reveal-btn.revealed { color: var(--accent); background: var(--accent-bg); cursor: default; }
+
+/* ---- Discussion ---- */
+.questions { margin: 1.5rem 0; }
+.question { padding: 1rem 0; border-bottom: 1px solid var(--border); }
+.question:last-child { border-bottom: none; }
+.question-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); margin-bottom: 0.3rem; }
+.question-text { font-size: 0.95rem; font-weight: 500; color: var(--text); line-height: 1.7; }
+.question-note { font-size: 0.82rem; font-style: italic; color: var(--text-3); margin-top: 0.3rem; }
+
+/* ---- Options grid ---- */
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 1.5rem 0;
+}
+.option {
+    background: var(--surface);
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+.option:hover { background: var(--bg); }
+.option.selected { background: var(--accent-bg); }
+.option-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+}
+.option-desc {
+    font-size: 0.8rem;
+    color: var(--text-3);
+    line-height: 1.5;
+}
+
+/* ---- Page nav ---- */
+.page-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+.page-nav button {
+    background: none; border: none; font-family: inherit;
+    font-size: 0.9rem; font-weight: 500; color: var(--accent);
+    cursor: pointer; padding: 0.5rem 0; transition: opacity 0.15s;
+}
+.page-nav button:hover { opacity: 0.7; }
+.page-nav .ghost { visibility: hidden; }
+
+/* ---- Footer ---- */
+.footer {
+    margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+    text-align: center; font-size: 0.8rem; color: var(--text-3); line-height: 1.8;
+}
+.footer strong { color: var(--text-2); font-weight: 600; }
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) {
+    .container { padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.8rem; }
+    .options-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <header class="header">
+        <div class="header-label">ND Affinity &mdash; Adult Group</div>
+        <h1>Unmasked at the Table</h1>
+        <p class="subtitle">What social eating costs when your brain works differently</p>
+    </header>
+
+    <nav class="nav">
+        <button class="active" onclick="showPage(0, this)">Welcome</button>
+        <button onclick="showPage(1, this)">The Cost</button>
+        <button onclick="showPage(2, this)">RSD</button>
+        <button onclick="showPage(3, this)">Practice</button>
+        <button onclick="showPage(4, this)">Discussion</button>
+        <button onclick="showPage(5, this)">Closing</button>
+    </nav>
+
+    <!-- ==================== PAGE 0: WELCOME ==================== -->
+    <div class="page active">
+        <div class="section-label warm">Welcome</div>
+        <h2><span class="timing">8 to 10 min</span>About today</h2>
+        <p class="body-text">Masking around food depletes the executive function needed for recovery. Today we name what social eating actually costs, identify where rejection sensitive dysphoria drives food shame, and practice asking for what we need.</p>
+
+        <div class="callout warm">
+            <div class="callout-label">Confidentiality</div>
+            <p>What's shared here stays here. Names, stories, details, all of it is protected. The only exception is safety.</p>
+        </div>
+
+        <div class="callout">
+            <p><strong>You can pass at any point.</strong> No explanation needed. If something doesn't fit right now, say "pass" and we move on.</p>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-label">Bridge questions</div>
+        <h2><span class="timing">10 to 12 min</span>Connecting in</h2>
+        <p class="body-text">Pick one. Share as much or as little as feels right.</p>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <div class="step-q">Think about the last time you ate with other people. How much energy went into appearing "normal" around food?</div>
+                    <div class="step-hint">Not the eating itself. The performance of eating: the right speed, the right amount, the right reactions.</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <div class="step-q">Is there a food situation you avoid entirely because the social demands are too high?</div>
+                    <div class="step-hint">Restaurants, family dinners, work lunches, treatment meals. What specifically makes it impossible?</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <div class="step-q">When someone comments on your eating, even casually, what happens in your body?</div>
+                    <div class="step-hint">Not what you think. What you feel physically. Chest, stomach, jaw, shoulders.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-nav">
+            <button class="ghost">&#8592; Back</button>
+            <button onclick="showPage(1, navBtns[1])">The Cost &#8594;</button>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 1: THE COST ==================== -->
+    <div class="page">
+        <div class="section-label warm">Masking</div>
+        <h2><span class="timing">15 to 20 min</span>What social eating actually costs</h2>
+        <p class="body-text">Masking around food isn't resilience. It's an energy crisis. Research shows that camouflaging, not autism or ADHD itself, predicts eating disorder severity. The effort to hide how you eat, what you need, and what overwhelms you drains the same executive function resources you need for recovery.</p>
+
+        <div class="accordion">
+            <div class="acc-item open">
+                <div class="acc-header" onclick="toggleAcc(this)">
+                    <div class="acc-title">Performance eating</div>
+                    <div class="acc-icon">+</div>
+                </div>
+                <div class="acc-body">
+                    <p>Forcing foods that cause sensory distress. Matching the pace of people around you. Smiling through overwhelm so no one asks questions.</p>
+                    <p>In treatment settings, this shows up as apparent compliance while internally the person is dissociating through meals. The appearance of progress and actual recovery are different things.</p>
+                </div>
+            </div>
+            <div class="acc-item">
+                <div class="acc-header" onclick="toggleAcc(this)">
+                    <div class="acc-title">Sensory overwhelm at the table</div>
+                    <div class="acc-icon">+</div>
+                </div>
+                <div class="acc-body">
+                    <p>Restaurant noise, fluorescent lighting, competing smells, unfamiliar textures. For neurodivergent brains, a group meal is a multi-sensory assault happening simultaneously with the demand to eat and socialize.</p>
+                    <p>The eating itself becomes the least difficult part.</p>
+                </div>
+            </div>
+            <div class="acc-item">
+                <div class="acc-header" onclick="toggleAcc(this)">
+                    <div class="acc-title">The dual-task problem</div>
+                    <div class="acc-icon">+</div>
+                </div>
+                <div class="acc-body">
+                    <p>Eating while socializing requires simultaneous processing: reading social cues, managing conversation, monitoring your own body signals, handling food mechanics. For ADHD and autistic brains, this is not a single task. It's four competing demands with no leftover bandwidth for actually tasting food or noticing hunger and fullness.</p>
+                </div>
+            </div>
+            <div class="acc-item">
+                <div class="acc-header" onclick="toggleAcc(this)">
+                    <div class="acc-title">Burnout as relapse risk</div>
+                    <div class="acc-icon">+</div>
+                </div>
+                <div class="acc-body">
+                    <p>Masking depletes energy. Recovery tasks require energy. When the tank is empty from performing normal eating all day, the eating disorder offers a familiar, low-effort coping strategy.</p>
+                    <p>This is why burnout and relapse track together. Standard ED treatment often misses this connection entirely.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="callout cool">
+            <div class="callout-label">Facilitator note</div>
+            <p>If someone says "all of these," validate it and ask them to pick the one that costs the most energy this week. Specificity matters more than breadth.</p>
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(0, navBtns[0])">&#8592; Back</button>
+            <button onclick="showPage(2, navBtns[2])">RSD &#8594;</button>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 2: RSD ==================== -->
+    <div class="page">
+        <div class="section-label warm">Rejection sensitivity</div>
+        <h2><span class="timing">10 to 15 min</span>When eating feels like being judged</h2>
+        <p class="body-text">Rejection Sensitive Dysphoria (RSD) is an intense emotional response to perceived criticism or judgment. Common in ADHD, increasingly recognized in autism. Around food, RSD turns casual comments into shame spirals. The cascade runs on autopilot: perceived judgment, then shame, then the eating disorder behavior that manages the shame, then guilt about the behavior, then avoidance of the situation that triggered it.</p>
+
+        <div class="scenario-stack">
+            <div class="scenario-card">
+                <div class="scenario-body">
+                    <div class="scenario-tag warm">RSD trigger</div>
+                    <p class="scenario-text">Someone at the table says, "Wow, you're really hungry today."</p>
+                </div>
+                <div class="scenario-reveal" id="rsd-reveal-0">
+                    <p><strong>The RSD cascade:</strong> Comment registers as judgment. Shame floods. Urge to restrict at next meal. Guilt about reaction. Avoidance of eating with that person.</p>
+                    <p><strong>What's actually happening:</strong> A person made a neutral observation. Your dACC (rejection detector) interpreted it as threat. The comment is data, not a verdict.</p>
+                </div>
+                <div class="reveal-btn-row">
+                    <button class="reveal-btn" onclick="revealScenario('rsd-reveal-0', this)">Tap to reveal</button>
+                </div>
+            </div>
+            <div class="scenario-card">
+                <div class="scenario-body">
+                    <div class="scenario-tag warm">RSD trigger</div>
+                    <p class="scenario-text">Your dietitian adjusts your meal plan. She says it kindly, but your body reacts as if she said you failed.</p>
+                </div>
+                <div class="scenario-reveal" id="rsd-reveal-1">
+                    <p><strong>The RSD cascade:</strong> Professional feedback interpreted as "you're doing it wrong." Shame. Compensatory restriction. Hide the struggle. Appear compliant. Burn out.</p>
+                    <p><strong>What's actually happening:</strong> Treatment adjustment is clinical, not personal. RSD collapses the difference between feedback and rejection.</p>
+                </div>
+                <div class="reveal-btn-row">
+                    <button class="reveal-btn" onclick="revealScenario('rsd-reveal-1', this)">Tap to reveal</button>
+                </div>
+            </div>
+            <div class="scenario-card">
+                <div class="scenario-body">
+                    <div class="scenario-tag warm">RSD trigger</div>
+                    <p class="scenario-text">At a group meal, everyone finishes before you. No one says anything, but the silence feels loud.</p>
+                </div>
+                <div class="scenario-reveal" id="rsd-reveal-2">
+                    <p><strong>The RSD cascade:</strong> Perceived pace difference. "Everyone noticed." "Something is wrong with me." Rush to finish. Stomach pain. Shame.</p>
+                    <p><strong>What's actually happening:</strong> Other people were eating at their pace. The silence contained no judgment. Your nervous system filled it with the judgment it expected.</p>
+                </div>
+                <div class="reveal-btn-row">
+                    <button class="reveal-btn" onclick="revealScenario('rsd-reveal-2', this)">Tap to reveal</button>
+                </div>
+            </div>
+            <div class="scenario-card">
+                <div class="scenario-body">
+                    <div class="scenario-tag warm">RSD trigger</div>
+                    <p class="scenario-text">A friend posts a restaurant photo. You weren't invited. You know it wasn't intentional, but the feeling doesn't care.</p>
+                </div>
+                <div class="scenario-reveal" id="rsd-reveal-3">
+                    <p><strong>The RSD cascade:</strong> Exclusion signal. Belongingness alarm fires. "I don't fit in, not even around food." Restrict to shrink. Withdraw from friendship.</p>
+                    <p><strong>What's actually happening:</strong> Social plans happen without malice. RSD assigns meaning where there is none. The withdrawal is the real cost.</p>
+                </div>
+                <div class="reveal-btn-row">
+                    <button class="reveal-btn" onclick="revealScenario('rsd-reveal-3', this)">Tap to reveal</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(1, navBtns[1])">&#8592; Back</button>
+            <button onclick="showPage(3, navBtns[3])">Practice &#8594;</button>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 3: PRACTICE ==================== -->
+    <div class="page">
+        <div class="section-label warm">Practice</div>
+        <h2><span class="timing">15 min</span>The mask audit</h2>
+        <p class="body-text">For each scenario, identify: what mask are you wearing, what does it cost, and what do you actually need instead? Tap to reveal the reframe.</p>
+
+        <div class="scenario-stack">
+            <div class="scenario-card">
+                <div class="scenario-body">
+                    <div class="scenario-tag warm">Scenario</div>
+                    <p class="scenario-text">You're at a work lunch. The menu has nothing you can eat comfortably, but you order something anyway and force it down while making conversation.</p>
+                </div>
+                <div class="scenario-reveal" id="practice-reveal-0">
+                    <p><strong>The mask:</strong> "I eat like everyone else."</p>
+                    <p><strong>The cost:</strong> Sensory distress, digestive pain, depleted energy for the rest of the day.</p>
+                    <p><strong>What you need:</strong> Permission to check the menu in advance, bring a safe food, or eat before and just have a drink. Your food selectivity isn't rigidity. It's nervous system wisdom.</p>
+                </div>
+                <div class="reveal-btn-row">
+                    <button class="reveal-btn" onclick="revealScenario('practice-reveal-0', this)">Tap to reveal</button>
+                </div>
+            </div>
+            <div class="scenario-card">
+                <div class="scenario-body">
+                    <div class="scenario-tag warm">Scenario</div>
+                    <p class="scenario-text">During a treatment meal, you're overwhelmed by the noise and the smell of other people's food. You eat mechanically, tasting nothing, staring at the wall.</p>
+                </div>
+                <div class="scenario-reveal" id="practice-reveal-1">
+                    <p><strong>The mask:</strong> "I'm compliant."</p>
+                    <p><strong>The cost:</strong> Dissociation. The meal happened to your body, not with it. No interoceptive data registered.</p>
+                    <p><strong>What you need:</strong> Noise-canceling headphones, a quieter seat, permission to eat in a lower-stimulation space. Accommodations are clinical supports, not indulgences.</p>
+                </div>
+                <div class="reveal-btn-row">
+                    <button class="reveal-btn" onclick="revealScenario('practice-reveal-1', this)">Tap to reveal</button>
+                </div>
+            </div>
+            <div class="scenario-card">
+                <div class="scenario-body">
+                    <div class="scenario-tag cool">Scenario</div>
+                    <p class="scenario-text">Your family asks why you won't eat Thanksgiving dinner with them. You say you're fine. You spend the day in your room.</p>
+                </div>
+                <div class="scenario-reveal" id="practice-reveal-2">
+                    <p><strong>The mask:</strong> "I'm fine."</p>
+                    <p><strong>The cost:</strong> Isolation. The relationship damage compounds. They stop asking.</p>
+                    <p><strong>What you need:</strong> Language for what's hard: "I want to be with you, but the meal part is overwhelming. Can I join for dessert?" or "I need to eat my food, at the table with you, without comments." Partial participation is not failure.</p>
+                </div>
+                <div class="reveal-btn-row">
+                    <button class="reveal-btn" onclick="revealScenario('practice-reveal-2', this)">Tap to reveal</button>
+                </div>
+            </div>
+            <div class="scenario-card">
+                <div class="scenario-body">
+                    <div class="scenario-tag cool">Scenario</div>
+                    <p class="scenario-text">After eating with friends, you feel completely drained. You cancel the rest of your plans. The shame about canceling makes you restrict the next day.</p>
+                </div>
+                <div class="scenario-reveal" id="practice-reveal-3">
+                    <p><strong>The mask:</strong> "I can do what everyone else does."</p>
+                    <p><strong>The cost:</strong> Post-social burnout triggering ED behaviors. The shame-restrict loop.</p>
+                    <p><strong>What you need:</strong> Smaller social eating windows. Rest built into the schedule. The understanding that social eating costs you more energy than it costs most people, and planning around that is self-knowledge, not weakness.</p>
+                </div>
+                <div class="reveal-btn-row">
+                    <button class="reveal-btn" onclick="revealScenario('practice-reveal-3', this)">Tap to reveal</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(2, navBtns[2])">&#8592; Back</button>
+            <button onclick="showPage(4, navBtns[4])">Discussion &#8594;</button>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 4: DISCUSSION ==================== -->
+    <div class="page">
+        <div class="section-label warm">Group process</div>
+        <h2><span class="timing">10 min</span>Going deeper</h2>
+
+        <div class="questions">
+            <div class="question">
+                <div class="question-label">Self-awareness</div>
+                <p class="question-text">Which mask do you wear most often around food? What would change if you stopped wearing it?</p>
+                <p class="question-note">Listen for the fear beneath the mask. The mask exists because unmasking felt dangerous at some point. Name that.</p>
+            </div>
+            <div class="question">
+                <div class="question-label">Treatment</div>
+                <p class="question-text">How does masking show up in your treatment here? Where are you performing recovery instead of doing it?</p>
+                <p class="question-note">This is a high-trust question. If the group isn't there yet, skip it. If they are, let it breathe.</p>
+            </div>
+            <div class="question">
+                <div class="question-label">RSD</div>
+                <p class="question-text">What's one food-related comment that would trigger your RSD? What would you want someone to say instead?</p>
+                <p class="question-note">Helps build language for what they need. The "instead" is the actionable part.</p>
+            </div>
+            <div class="question">
+                <div class="question-label">Needs</div>
+                <p class="question-text">If you could ask for one accommodation around eating without any judgment, what would it be?</p>
+                <p class="question-note">Push for specificity. "Less pressure" is too vague. "Permission to use headphones at dinner" is an actual request they can make.</p>
+            </div>
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(3, navBtns[3])">&#8592; Back</button>
+            <button onclick="showPage(5, navBtns[5])">Closing &#8594;</button>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 5: CLOSING ==================== -->
+    <div class="page">
+        <div class="section-label warm">This week</div>
+        <h2><span class="timing">5 to 8 min</span>Pick one</h2>
+        <p class="body-text">Choose one experiment for the coming week. You're not overhauling your eating life. You're testing one small act of authenticity around food.</p>
+
+        <div class="options-grid">
+            <div class="option" onclick="selectOption(this)">
+                <div class="option-label">Name one mask</div>
+                <div class="option-desc">Identify one specific food situation where you're performing instead of eating. Write down what the mask is and what it costs.</div>
+            </div>
+            <div class="option" onclick="selectOption(this)">
+                <div class="option-label">Make one request</div>
+                <div class="option-desc">Ask for one accommodation around eating. Headphones, a quieter space, checking the menu first, eating your own food. Say what you need out loud.</div>
+            </div>
+            <div class="option" onclick="selectOption(this)">
+                <div class="option-label">Track one RSD moment</div>
+                <div class="option-desc">When a food comment triggers shame, pause and label it: "That's RSD, not truth." Notice what happens to the intensity.</div>
+            </div>
+            <div class="option" onclick="selectOption(this)">
+                <div class="option-label">Rest after social eating</div>
+                <div class="option-desc">After one social meal this week, schedule 30 minutes of nothing. No tasks, no people. Let the energy debt settle.</div>
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-label">Checkout</div>
+        <h2>One sentence</h2>
+        <p class="body-text">Name one mask you're ready to put down and one thing you need to make that possible. Not a feeling. A concrete need.</p>
+
+        <div class="callout cool">
+            <div class="callout-label">Facilitator note</div>
+            <p>Push for specificity. "I need to be more authentic" doesn't count. "I need permission to eat my safe foods at group meals without explaining why" does. The accommodation has to be something they can actually request.</p>
+        </div>
+
+        <div class="footer">
+            <strong>If you or someone you know is in crisis:</strong><br>
+            988 Suicide &amp; Crisis Lifeline: call or text <strong>988</strong><br>
+            Crisis Text Line: text <strong>HELLO</strong> to <strong>741741</strong>
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(4, navBtns[4])">&#8592; Back</button>
+            <button class="ghost">Next &#8594;</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+const pages = document.querySelectorAll('.page');
+const navBtns = document.querySelectorAll('.nav button');
+
+function showPage(i, btn) {
+    pages.forEach(p => p.classList.remove('active'));
+    navBtns.forEach(b => b.classList.remove('active'));
+    pages[i].classList.add('active');
+    navBtns[i].classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleAcc(header) {
+    const item = header.parentElement;
+    item.classList.toggle('open');
+}
+
+function revealScenario(id, btn) {
+    const el = document.getElementById(id);
+    if (el.classList.contains('show')) return;
+    el.classList.add('show');
+    btn.textContent = 'Revealed';
+    btn.classList.add('revealed');
+}
+
+function selectOption(el) {
+    el.parentElement.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+}
+</script>
+</body>
+</html>
